@@ -1,0 +1,1005 @@
+/* ==========================================================================
+   16 ESCALATING BORDERS (4 RARITIES × 4 BORDERS PER RARITY)
+   Common (★) -> Rare (★★) -> Special Art (★★★) -> Mythic Crown (♛)
+   ========================================================================== */
+
+.holo-scene {
+  --px: 50%;
+  --py: 50%;
+  --bg-x: 50%;
+  --bg-y: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  --hyp: 0;
+  --angle: 115deg;
+  perspective: 1150px;
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+  aspect-ratio: 2.5 / 3.5;
+  cursor: pointer;
+}
+
+.holo-scene--sm {
+  width: 100%;
+  max-width: 244px;
+  font-size: 11px;
+}
+
+.holo-scene--md {
+  width: min(80vw, 316px);
+  font-size: 13px;
+}
+
+.holo-scene--lg {
+  width: min(86vw, 368px);
+  font-size: 14.5px;
+  touch-action: none;
+}
+
+.holo-rotator {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+}
+
+.holo-scene.is-tilting .holo-rotator {
+  will-change: transform;
+}
+
+.holo-rotator.is-flipped {
+  transform: rotateX(var(--rx)) rotateY(calc(180deg + var(--ry)));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.holo-card,
+.holo-card__back {
+  position: absolute;
+  inset: 0;
+  border-radius: 5% / 3.6%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ==========================================================================
+   TIER 1: COMMON (★) — Thin (1.6%), Calm Matte & Satin Finishes
+   ========================================================================== */
+
+.holo-card.tier-holo {
+  padding: 1.6%;
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.72);
+}
+
+.bstyle-c_slate {
+  background: linear-gradient(145deg, #27272a 0%, #3f3f46 50%, #18181b 100%);
+}
+
+.bstyle-c_polaroid {
+  background: linear-gradient(145deg, #e7e5e4 0%, #fafaf9 50%, #d6d3d1 100%);
+}
+
+.bstyle-c_silver {
+  background: linear-gradient(var(--angle), #71717a 0%, #d4d4d8 48%, #52525b 100%);
+}
+
+.bstyle-c_blush {
+  background: linear-gradient(145deg, #fbcfe8 0%, #fdf2f8 50%, #e4e4e7 100%);
+}
+
+/* ==========================================================================
+   TIER 2: RARE (★★) — Polished Metallic Bevels (2.2%) & Specular Sheen
+   ========================================================================== */
+
+.holo-card.tier-ir {
+  padding: 2.2%;
+  box-shadow:
+    0 18px 40px -10px rgba(0, 0, 0, 0.78),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.72);
+}
+
+.bstyle-r_champagne {
+  background: linear-gradient(
+    var(--angle),
+    #f5ebe0 0%,
+    #fda4af 28%,
+    #fff1f2 52%,
+    #fde68a 78%,
+    #d6ccc2 100%
+  );
+}
+
+.bstyle-r_rose_film {
+  background: linear-gradient(
+    var(--angle),
+    #f9a8d4 0%,
+    #fff1f2 34%,
+    #fde68a 68%,
+    #f472b6 100%
+  );
+}
+
+.bstyle-r_chrome {
+  background: linear-gradient(
+    var(--angle),
+    #64748b 0%,
+    #ffffff 24%,
+    #7dd3fc 48%,
+    #f8fafc 74%,
+    #475569 100%
+  );
+}
+
+.bstyle-r_sapphire {
+  background: linear-gradient(
+    var(--angle),
+    #312e81 0%,
+    #7dd3fc 30%,
+    #e0e7ff 52%,
+    #c084fc 78%,
+    #1e1b4b 100%
+  );
+}
+
+/* ==========================================================================
+   TIER 3: SPECIAL ART (★★★) — Luminous Iridescent Rim (2.6%) + Ambient Halo
+   ========================================================================== */
+
+.holo-card.tier-sir {
+  padding: 2.6%;
+  background-size: 200% 200%;
+  animation: sirPrismShift 7s ease-in-out infinite;
+  box-shadow:
+    0 22px 46px -10px rgba(0, 0, 0, 0.82),
+    0 0 22px -5px rgba(232, 121, 249, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+@keyframes sirPrismShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.bstyle-s_opal {
+  background-image: linear-gradient(
+    125deg,
+    #f472b6 0%,
+    #7dd3fc 25%,
+    #fef08a 50%,
+    #c084fc 75%,
+    #f472b6 100%
+  );
+}
+
+.bstyle-s_velvet_filigree {
+  background-image: linear-gradient(
+    125deg,
+    #be185d 0%,
+    #fbcfe8 28%,
+    #fde047 52%,
+    #fb7185 76%,
+    #9d174d 100%
+  );
+  box-shadow:
+    0 22px 46px -10px rgba(0, 0, 0, 0.84),
+    0 0 22px -5px rgba(251, 113, 133, 0.38),
+    inset 0 0 0 1px rgba(255, 241, 242, 0.85);
+}
+
+.bstyle-s_celestial {
+  background-image: linear-gradient(
+    125deg,
+    #38bdf8 0%,
+    #818cf8 26%,
+    #34d399 52%,
+    #e879f9 78%,
+    #38bdf8 100%
+  );
+  box-shadow:
+    0 22px 46px -10px rgba(0, 0, 0, 0.84),
+    0 0 24px -5px rgba(56, 189, 248, 0.36),
+    inset 0 0 0 1px rgba(224, 242, 254, 0.85);
+}
+
+.bstyle-s_diamond {
+  background-image: linear-gradient(
+    125deg,
+    #ffffff 0%,
+    #bae6fd 24%,
+    #f5d0fe 48%,
+    #ffffff 72%,
+    #cbd5e1 100%
+  );
+}
+
+/* ==========================================================================
+   TIER 4: MYTHIC CROWN (♛) — Animated 24K Liquid Gold (3.0%) & Radiant Aura
+   ========================================================================== */
+
+.holo-card.tier-gold {
+  padding: 3%;
+  background-size: 240% 240%;
+  animation: mythicGoldFlow 4.5s linear infinite;
+  box-shadow:
+    0 24px 54px -10px rgba(0, 0, 0, 0.88),
+    0 0 32px -4px rgba(250, 204, 21, 0.48),
+    inset 0 0 0 1px #fffbeb;
+}
+
+@keyframes mythicGoldFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.bstyle-m_royal_gold {
+  background-image: linear-gradient(
+    120deg,
+    #fef08a 0%,
+    #d97706 20%,
+    #ffffff 38%,
+    #f59e0b 56%,
+    #fffbeb 74%,
+    #b45309 90%,
+    #fef08a 100%
+  );
+}
+
+.bstyle-m_rose_tiara {
+  background-image: linear-gradient(
+    120deg,
+    #ffe4e6 0%,
+    #fb7185 22%,
+    #fef08a 44%,
+    #ffffff 58%,
+    #f43f5e 78%,
+    #fde68a 100%
+  );
+  box-shadow:
+    0 24px 54px -10px rgba(0, 0, 0, 0.88),
+    0 0 32px -4px rgba(251, 113, 133, 0.5),
+    inset 0 0 0 1px #fff1f2;
+}
+
+.bstyle-m_astral_prism {
+  background-image: linear-gradient(
+    120deg,
+    #fde047 0%,
+    #f472b6 22%,
+    #38bdf8 44%,
+    #ffffff 58%,
+    #c084fc 78%,
+    #fde047 100%
+  );
+  box-shadow:
+    0 24px 54px -10px rgba(0, 0, 0, 0.88),
+    0 0 34px -4px rgba(244, 114, 182, 0.48),
+    inset 0 0 0 1px #ffffff;
+}
+
+.bstyle-m_black_gold {
+  background-image: linear-gradient(
+    120deg,
+    #09090b 0%,
+    #27272a 22%,
+    #fde047 42%,
+    #09090b 58%,
+    #f59e0b 80%,
+    #09090b 100%
+  );
+  box-shadow:
+    0 24px 54px -10px rgba(0, 0, 0, 0.92),
+    0 0 28px -4px rgba(245, 158, 11, 0.42),
+    inset 0 0 0 1.2px #fde047;
+}
+
+/* ==========================================================================
+   INNER CARD SURFACE & PHOTO WINDOW MODES
+   ========================================================================== */
+
+.holo-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 3.8% / 2.7%;
+  overflow: hidden;
+  background: var(--card-paper, #0c0c0f);
+}
+
+.holo-card__inner-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.holo-card__art-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #141418;
+}
+
+.holo-card__art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.holo-card__art-skeleton {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(110deg, #18181c 25%, #24242b 45%, #18181c 65%);
+  background-size: 200% 100%;
+  animation: holoShimmerLoad 1.3s infinite linear;
+}
+
+@keyframes holoShimmerLoad {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.fmode-gallery .holo-card__art-wrap {
+  inset: 5.5% 6% 14.5% 6%;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.fmode-polaroid .holo-card__art-wrap {
+  inset: 5.2% 5.8% 20.5% 5.8%;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   ESCALATING INNER ORNAMENTS, FILIGREE & MYTHIC CROWNS
+   ========================================================================== */
+
+.orn-hairline {
+  position: absolute;
+  inset: 3.2%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 5px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.orn-brackets {
+  position: absolute;
+  inset: 3.4%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.orn-brackets span {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-color: rgba(255, 255, 255, 0.78);
+  border-style: solid;
+}
+.ob-tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.ob-tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+.ob-bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+.ob-br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+/* Tier 3 Special Art Ornaments */
+.orn-double {
+  position: absolute;
+  inset: 3.2%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 3.8px rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.od-gem {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  transform: rotate(45deg);
+  box-shadow: 0 0 8px #ffffff;
+}
+.od-tl { top: -3px; left: -3px; }
+.od-tr { top: -3px; right: -3px; }
+.od-bl { bottom: -3px; left: -3px; }
+.od-br { bottom: -3px; right: -3px; }
+
+.orn-filigree {
+  position: absolute;
+  inset: 2.8%;
+  pointer-events: none;
+  z-index: 3;
+  color: rgba(253, 230, 138, 0.88);
+}
+
+.orn-filigree.is-rose { color: rgba(254, 205, 211, 0.92); }
+.orn-filigree.is-celestial { color: rgba(186, 230, 253, 0.92); }
+
+.filigree-svg {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.65));
+}
+.fs-tl { top: 0; left: 0; }
+.fs-tr { top: 0; right: 0; transform: scaleX(-1); }
+.fs-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+.fs-br { bottom: 0; right: 0; transform: scale(-1, -1); }
+
+/* Tier 4 Mythic Royal Crown Crests */
+.orn-mythic {
+  position: absolute;
+  inset: 2.8%;
+  pointer-events: none;
+  z-index: 3;
+  color: #fde047;
+}
+
+.orn-crown_rose { color: #fecdd3; }
+.orn-crown_obsidian { color: #fbbf24; }
+
+.mythic-inner-track {
+  position: absolute;
+  inset: 3px;
+  border: 1px solid currentColor;
+  opacity: 0.48;
+  border-radius: 5px;
+}
+
+.mythic-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.78));
+}
+.mc-tl { top: -1px; left: -1px; }
+.mc-tr { top: -1px; right: -1px; transform: scaleX(-1); }
+.mc-bl { bottom: -1px; left: -1px; transform: scaleY(-1); }
+.mc-br { bottom: -1px; right: -1px; transform: scale(-1, -1); }
+
+.mythic-top-crown {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.78em;
+  line-height: 1;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: rgba(9, 9, 11, 0.85);
+  border: 1px solid currentColor;
+  color: currentColor;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY OVERLAY
+   ========================================================================== */
+
+.holo-card__ui {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4.8% 5.4% 4%;
+  color: #fafafa;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 9, 11, 0.42) 0%,
+    rgba(9, 9, 11, 0) 15%,
+    rgba(9, 9, 11, 0) 76%,
+    rgba(9, 9, 11, 0.74) 100%
+  );
+}
+
+.fmode-gallery .holo-card__ui,
+.fmode-polaroid .holo-card__ui {
+  background: none;
+}
+
+.fmode-polaroid .holo-card__ui {
+  padding: 6.2% 6.8% 3.6%;
+}
+
+.is-light-paper .holo-card__inner-rim { border-color: rgba(0, 0, 0, 0.08); }
+.is-light-paper .holo-card__ui { color: #18181b; }
+.is-light-paper .holo-card__name { color: #18181b; text-shadow: none; }
+.is-light-paper .holo-card__micro-footer { border-top-color: rgba(24, 24, 27, 0.12); color: #52525b; }
+.is-light-paper .holo-card__set-code { color: #27272a; }
+
+.holo-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 20px;
+}
+
+.holo-card__title-block {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.holo-card__special-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.54em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 1.5px 6px;
+  border-radius: 3px;
+  background: rgba(9, 9, 11, 0.68);
+  backdrop-filter: blur(4px);
+  color: #fde68a;
+  border: 1px solid rgba(253, 230, 138, 0.35);
+}
+
+.holo-card__name {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.12em;
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.holo-card__hp-block {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.fmode-polaroid .holo-card__hp-block,
+.fmode-gallery .holo-card__hp-block {
+  background: rgba(9, 9, 11, 0.52);
+  backdrop-filter: blur(6px);
+  padding: 2px 5px 2px 7px;
+  border-radius: 999px;
+  color: #fafafa;
+}
+
+.holo-card__hp-tag {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.58em;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 2px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.holo-card__hp-num {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.16em;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+
+.type-orb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    var(--orb-secondary, #f472b6),
+    var(--orb-primary, #db2777) 75%
+  );
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.7);
+  flex-shrink: 0;
+}
+
+.holo-card__spacer { flex: 1 1 auto; }
+
+.holo-card__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.holo-polaroid-script {
+  font-family: 'Caveat', cursive;
+  font-size: 1.38em;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #18181b;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 1px;
+}
+
+.holo-card__caption {
+  margin: 0 0 2px;
+  font-size: 0.72em;
+  line-height: 1.3;
+  color: rgba(244, 244, 245, 0.92);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.92);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.holo-card__micro-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.6em;
+  color: rgba(228, 228, 231, 0.88);
+}
+
+.holo-card__date {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.holo-card__set-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+.holo-rarity--ir { color: #7dd3fc; }
+.holo-rarity--sir { color: #f0abfc; }
+.holo-rarity--gold { color: #fde047; }
+
+/* ==========================================================================
+   FOIL SHADERS (ESCALATING WITH RARITY)
+   ========================================================================== */
+
+.holo-card__shine,
+.holo-card__window-shine,
+.holo-card__sparkle,
+.holo-card__glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  border-radius: inherit;
+}
+
+.holo-card__shine,
+.holo-card__window-shine {
+  mix-blend-mode: color-dodge;
+  opacity: calc(0.03 + var(--hyp) * 0.48);
+  background-image:
+    repeating-linear-gradient(
+      var(--angle),
+      rgba(255, 110, 178, 0.5) 0%,
+      rgba(255, 204, 92, 0.48) 8%,
+      rgba(122, 245, 165, 0.48) 16%,
+      rgba(96, 222, 255, 0.52) 24%,
+      rgba(176, 136, 255, 0.5) 32%,
+      rgba(255, 110, 178, 0.5) 40%
+    ),
+    repeating-linear-gradient(
+      128deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1.5px,
+      transparent 1.5px,
+      transparent 4px
+    );
+  background-size: 250% 250%, 100% 100%;
+  background-position: var(--bg-x) var(--bg-y), center;
+  mask-image: radial-gradient(
+    farthest-corner circle at var(--px) var(--py),
+    rgba(0, 0, 0, 0.94) 6%,
+    rgba(0, 0, 0, 0.44) 46%,
+    rgba(0, 0, 0, 0.06) 86%
+  );
+  -webkit-mask-image: radial-gradient(
+    farthest-corner circle at var(--px) var(--py),
+    rgba(0, 0, 0, 0.94) 6%,
+    rgba(0, 0, 0, 0.44) 46%,
+    rgba(0, 0, 0, 0.06) 86%
+  );
+}
+
+.holo-shader--etched .holo-card__shine,
+.holo-shader--etched .holo-card__window-shine {
+  opacity: calc(0.06 + var(--hyp) * 0.56);
+  background-image:
+    repeating-radial-gradient(
+      circle at var(--bg-x) var(--bg-y),
+      rgba(255, 255, 255, 0.16) 0px,
+      rgba(255, 255, 255, 0.16) 1.2px,
+      transparent 1.2px,
+      transparent 5.5px
+    ),
+    linear-gradient(
+      var(--angle),
+      #f472b6 0%,
+      #38bdf8 26%,
+      #fde047 52%,
+      #c084fc 78%,
+      #f472b6 100%
+    );
+  background-size: 135% 135%, 240% 240%;
+  background-position: center, var(--bg-x) var(--bg-y);
+}
+
+.holo-shader--cosmos .holo-card__shine,
+.holo-shader--cosmos .holo-card__window-shine {
+  opacity: calc(0.06 + var(--hyp) * 0.54);
+  background-image:
+    radial-gradient(circle at 22% 26%, rgba(255, 255, 255, 0.72) 0 1.8px, transparent 3px),
+    radial-gradient(circle at 76% 20%, rgba(125, 211, 252, 0.8) 0 2.4px, transparent 4.5px),
+    radial-gradient(circle at 60% 74%, rgba(249, 168, 212, 0.75) 0 2px, transparent 4px),
+    conic-gradient(
+      from var(--angle) at var(--px) var(--py),
+      #f472b6,
+      #60a5fa,
+      #34d399,
+      #fde047,
+      #c084fc,
+      #f472b6
+    );
+  background-size: 130px 130px, 165px 165px, 150px 150px, 200% 200%;
+  background-position:
+    var(--bg-x) var(--bg-y),
+    calc(100% - var(--bg-x)) var(--bg-y),
+    var(--bg-x) calc(100% - var(--bg-y)),
+    var(--bg-x) var(--bg-y);
+}
+
+.holo-shader--hearts .holo-card__shine,
+.holo-shader--hearts .holo-card__window-shine {
+  opacity: calc(0.05 + var(--hyp) * 0.52);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 24 24'%3E%3Cpath fill='rgba(255,255,255,0.28)' d='M12 18.2s-5.2-3.4-5.2-7.2c0-1.8 1.3-3.1 2.9-3.1 1 0 1.8.5 2.3 1.3.5-.8 1.3-1.3 2.3-1.3 1.6 0 2.9 1.3 2.9 3.1 0 3.8-5.2 7.2-5.2 7.2z'/%3E%3C/svg%3E"),
+    linear-gradient(
+      var(--angle),
+      #f9a8d4 0%,
+      #e9d5ff 26%,
+      #a5f3fc 52%,
+      #fef08a 76%,
+      #fda4af 100%
+    );
+  background-size: 40px 40px, 240% 240%;
+  background-position: var(--bg-x) var(--bg-y), var(--bg-x) var(--bg-y);
+}
+
+.holo-shader--gold .holo-card__shine,
+.holo-shader--gold .holo-card__window-shine {
+  opacity: calc(0.08 + var(--hyp) * 0.55);
+  background-image: repeating-linear-gradient(
+    var(--angle),
+    rgba(255, 251, 235, 0.72) 0%,
+    rgba(245, 158, 11, 0.62) 14%,
+    rgba(255, 255, 255, 0.8) 26%,
+    rgba(180, 83, 9, 0.52) 40%,
+    rgba(253, 224, 71, 0.72) 54%
+  );
+  background-size: 250% 250%;
+  background-position: var(--bg-x) var(--bg-y);
+}
+
+.holo-shader--clean .holo-card__shine,
+.holo-shader--clean .holo-card__window-shine,
+.holo-shader--clean .holo-card__sparkle {
+  display: none;
+}
+
+.holo-card__sparkle {
+  mix-blend-mode: screen;
+  opacity: calc(var(--hyp) * 0.28);
+  background-image:
+    radial-gradient(circle at 18% 28%, #fff 0 0.9px, transparent 2px),
+    radial-gradient(circle at 82% 24%, #fff 0 1.1px, transparent 2px),
+    radial-gradient(circle at 52% 68%, #fff 0 0.9px, transparent 2px);
+  background-size: 96px 96px;
+  background-position: calc(100% - var(--bg-x)) calc(100% - var(--bg-y));
+}
+
+.holo-card__glare {
+  mix-blend-mode: soft-light;
+  opacity: calc(0.08 + var(--hyp) * 0.56);
+  background: radial-gradient(
+    farthest-corner circle at var(--px) var(--py),
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.26) 28%,
+    rgba(255, 255, 255, 0) 68%
+  );
+}
+
+/* Corner Tags */
+.holo-tag-new {
+  position: absolute;
+  top: 10px;
+  left: -5px;
+  z-index: 6;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 2.5px 8px;
+  border-radius: 4px;
+  background: #fafafa;
+  color: #09090b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.holo-tag-fav {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 6;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: rgba(9, 9, 11, 0.72);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fb7185;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.holo-tag-count {
+  position: absolute;
+  bottom: 10px;
+  left: -5px;
+  z-index: 6;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(9, 9, 11, 0.88);
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* ==========================================================================
+   CARD BACK
+   ========================================================================== */
+
+.holo-card__back {
+  transform: rotateY(180deg);
+  padding: 2.1%;
+  background: linear-gradient(140deg, #3f3f46 0%, #d4d4d8 48%, #27272a 100%);
+  box-shadow: 0 22px 46px -12px rgba(0, 0, 0, 0.82);
+}
+
+.holo-back__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 3.9% / 2.8%;
+  background: #0c0c0e;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 18px;
+}
+
+.holo-back__guilloche {
+  position: absolute;
+  width: 130%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    inset 0 0 0 24px transparent,
+    inset 0 0 0 25px rgba(255, 255, 255, 0.04),
+    inset 0 0 0 52px transparent,
+    inset 0 0 0 53px rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+.holo-back__emblem {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.holo-back__monogram {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 212, 216, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.holo-back__monogram span {
+  width: 14px;
+  height: 14px;
+  transform: rotate(45deg);
+  border: 1.5px solid #e4e4e7;
+}
+
+.holo-back__label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.64em;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #a1a1aa;
+}
+
+.holo-back__note-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: #fafaf9;
+  color: #18181b;
+  padding: 16px 18px;
+  border-radius: 8px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+  text-align: left;
+}
+
+.holo-back__note-date {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #71717a;
+  margin-bottom: 6px;
+}
+
+.holo-back__note-card p {
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1.44em;
+  font-weight: 600;
+  line-height: 1.24;
+  color: #18181b;
+}
+
+.holo-back__glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at calc(100% - var(--px)) var(--py),
+    rgba(255, 255, 255, 0.16) 0%,
+    transparent 60%
+  );
+}
